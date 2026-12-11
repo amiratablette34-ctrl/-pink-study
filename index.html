@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#ff8fb3" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Pink Study 🎀</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1 id="page-title">Accueil 🎀</h1>
+  </header>
+
+  <main id="main">
+    <!-- ================= ACCUEIL / DASHBOARD ================= -->
+    <section class="page active" id="page-home">
+      <div class="card greeting-card">
+        <p class="greeting" id="greeting-text">Bonjour 💕</p>
+        <p class="greeting-date" id="greeting-date"></p>
+      </div>
+
+      <div class="widget-grid" id="photo-widgets"></div>
+      <button class="btn ghost small" id="add-photo-btn">+ Ajouter une photo aesthetic</button>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>✨ Mes quotes</h2>
+          <button class="btn tiny" id="add-quote-btn">+</button>
+        </div>
+        <div id="quotes-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>📌 Aujourd'hui</h2></div>
+        <div id="home-today"></div>
+      </div>
+    </section>
+
+    <!-- ================= EMPLOI DU TEMPS ================= -->
+    <section class="page" id="page-schedule">
+      <div class="card">
+        <div class="card-head">
+          <h2>🗓️ Emploi du temps</h2>
+          <button class="btn tiny" id="add-course-btn">+</button>
+        </div>
+        <div class="week-nav">
+          <button class="btn tiny ghost" id="sched-prev">‹</button>
+          <span id="sched-day-label"></span>
+          <button class="btn tiny ghost" id="sched-next">›</button>
+        </div>
+        <div id="schedule-list"></div>
+      </div>
+    </section>
+
+    <!-- ================= RÉVISIONS ================= -->
+    <section class="page" id="page-revision">
+      <div class="card">
+        <div class="card-head">
+          <h2>📖 Agenda de révision</h2>
+          <button class="btn tiny" id="add-revision-btn">+</button>
+        </div>
+        <div id="revision-list"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>🥧 Ma progression</h2></div>
+        <canvas id="revision-pie" width="320" height="220"></canvas>
+        <div id="revision-legend"></div>
+      </div>
+    </section>
+
+    <!-- ================= TÂCHES QUOTIDIENNES ================= -->
+    <section class="page" id="page-tasks">
+      <div class="card">
+        <div class="card-head"><h2>✅ Tâches du jour</h2></div>
+        <form id="task-form" class="inline-form">
+          <input type="text" id="task-input" placeholder="Nouvelle tâche..." required />
+          <button class="btn" type="submit">Ajouter</button>
+        </form>
+        <div id="tasks-list"></div>
+        <p class="hint" id="task-progress"></p>
+      </div>
+    </section>
+
+    <!-- ================= REPAS ================= -->
+    <section class="page" id="page-meals">
+      <div class="card">
+        <div class="card-head"><h2>🍎 Repas du jour</h2></div>
+        <p class="hint">Objectif calories : <span id="cal-goal-label"></span></p>
+        <form id="meal-form" class="grid-form">
+          <input type="text" id="meal-name" placeholder="Repas (ex : Déjeuner)" required />
+          <input type="text" id="meal-food" placeholder="Aliments..." />
+          <input type="number" id="meal-kcal" placeholder="Calories (kcal)" min="0" required />
+          <button class="btn" type="submit">Ajouter</button>
+        </form>
+        <div id="meals-list"></div>
+        <div class="total-bar">
+          <span>Total : <b id="meals-total">0</b> kcal</span>
+          <button class="btn tiny ghost" id="cal-goal-btn">Objectif</button>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="meals-progress"></div></div>
+      </div>
+    </section>
+
+    <!-- ================= SALLE DE SPORT ================= -->
+    <section class="page" id="page-gym">
+      <div class="card">
+        <div class="card-head"><h2>🏋️ Programme d'entraînement</h2></div>
+        <form id="gym-form" class="grid-form">
+          <input type="text" id="gym-exercise" placeholder="Exercice (ex : Squat)" required />
+          <input type="text" id="gym-muscle" placeholder="Groupe musculaire..." />
+          <input type="number" id="gym-weight" placeholder="Charge (kg)" min="0" step="0.5" />
+          <input type="number" id="gym-reps" placeholder="Répétitions" min="1" />
+          <input type="number" id="gym-sets" placeholder="Séries" min="1" />
+          <button class="btn" type="submit">Enregistrer</button>
+        </form>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>💪 Historique</h2></div>
+        <div id="gym-list"></div>
+      </div>
+    </section>
+
+    <!-- ================= FLASHCARDS ================= -->
+    <section class="page" id="page-flash">
+      <div class="card" id="flash-decks-card">
+        <div class="card-head">
+          <h2>🃏 Mes paquets de flashcards</h2>
+          <button class="btn tiny" id="add-deck-btn">+</button>
+        </div>
+        <div id="decks-list"></div>
+      </div>
+      <div class="card hidden" id="flash-review-card">
+        <div class="card-head">
+          <h2 id="flash-review-title"></h2>
+          <button class="btn tiny ghost" id="flash-back-btn">‹ Paquets</button>
+        </div>
+        <div id="flash-review-area"></div>
+      </div>
+    </section>
+
+    <!-- ================= COURS (clavier + stylet) ================= -->
+    <section class="page" id="page-notes">
+      <div class="card" id="notes-list-card">
+        <div class="card-head">
+          <h2>✏️ Mes cours</h2>
+          <button class="btn tiny" id="add-note-btn">+</button>
+        </div>
+        <div id="notes-list"></div>
+      </div>
+      <div class="card hidden" id="note-editor-card">
+        <div class="card-head">
+          <h2 id="note-editor-title"></h2>
+          <button class="btn tiny ghost" id="note-back-btn">‹ Cours</button>
+        </div>
+        <input type="text" id="note-title" class="note-title-input" placeholder="Titre du cours..." />
+        <div class="note-tabs">
+          <button class="btn tiny tab active" id="tab-text">⌨️ Clavier</button>
+          <button class="btn tiny tab" id="tab-draw">🖋️ Stylet</button>
+        </div>
+        <textarea id="note-text" rows="8" placeholder="Écris ton cours au clavier..."></textarea>
+        <div id="note-draw-wrap" class="hidden">
+          <div class="draw-toolbar">
+            <input type="color" id="draw-color" value="#e75480" />
+            <input type="range" id="draw-size" min="1" max="12" value="3" />
+            <button class="btn tiny ghost" id="draw-erase">Gomme</button>
+            <button class="btn tiny ghost" id="draw-clear">Effacer</button>
+          </div>
+          <canvas id="note-canvas"></canvas>
+        </div>
+        <button class="btn" id="note-save-btn">💾 Enregistrer</button>
+      </div>
+    </section>
+
+    <!-- ================= TIMER ================= -->
+    <section class="page" id="page-timer">
+      <div class="card timer-card">
+        <div class="card-head"><h2>⏱️ Timer</h2></div>
+        <div class="timer-display" id="timer-display">25:00</div>
+        <div class="timer-presets">
+          <button class="btn tiny preset" data-min="5">5 min</button>
+          <button class="btn tiny preset" data-min="15">15 min</button>
+          <button class="btn tiny preset" data-min="25">25 min</button>
+          <button class="btn tiny preset" data-min="45">45 min</button>
+        </div>
+        <div class="timer-custom">
+          <input type="number" id="timer-min" min="1" max="180" placeholder="Minutes" />
+          <button class="btn tiny" id="timer-set">Définir</button>
+        </div>
+        <div class="timer-controls">
+          <button class="btn" id="timer-start">▶ Démarrer</button>
+          <button class="btn ghost" id="timer-reset">↺ Réinitialiser</button>
+        </div>
+        <p class="hint" id="timer-status">Prête quand tu l'es 💪</p>
+      </div>
+    </section>
+
+    <!-- ================= RÉGLAGES ================= -->
+    <section class="page" id="page-settings">
+      <div class="card">
+        <div class="card-head"><h2>⚙️ Réglages</h2></div>
+        <form id="settings-form" class="grid-form">
+          <input type="text" id="settings-name" placeholder="Ton prénom..." />
+          <button class="btn" type="submit">Enregistrer</button>
+        </form>
+        <hr class="soft" />
+        <button class="btn ghost" id="export-btn">⬇️ Exporter mes données</button>
+        <button class="btn ghost" id="import-btn">⬆️ Importer mes données</button>
+        <input type="file" id="import-file" accept=".json" class="hidden" />
+      </div>
+      <div class="card">
+        <p class="hint">Pink Study v1 · tes données restent sur ton téléphone 💗</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-page="home"><span class="nav-ico">🏠</span><span>Accueil</span></button>
+    <button class="nav-btn" data-page="schedule"><span class="nav-ico">🗓️</span><span>Cours</span></button>
+    <button class="nav-btn" data-page="revision"><span class="nav-ico">📖</span><span>Révision</span></button>
+    <button class="nav-btn" data-page="tasks"><span class="nav-ico">✅</span><span>Tâches</span></button>
+    <button class="nav-btn" data-page="more"><span class="nav-ico">🎀</span><span>Plus</span></button>
+  </nav>
+
+  <!-- Sous-navigation "Plus" -->
+  <div class="modal hidden" id="more-sheet">
+    <div class="modal-content sheet">
+      <button class="btn ghost close-sheet" data-close="more-sheet">✕ Fermer</button>
+      <button class="btn sheet-item" data-page="meals">🍎 Repas &amp; calories</button>
+      <button class="btn sheet-item" data-page="gym">🏋️ Salle de sport</button>
+      <button class="btn sheet-item" data-page="flash">🃏 Flashcards</button>
+      <button class="btn sheet-item" data-page="notes">✏️ Mes cours (clavier / stylet)</button>
+      <button class="btn sheet-item" data-page="timer">⏱️ Timer</button>
+      <button class="btn sheet-item" data-page="settings">⚙️ Réglages</button>
+    </div>
+  </div>
+
+  <!-- Modales formulaires -->
+  <div class="modal hidden" id="modal">
+    <div class="modal-content" id="modal-content"></div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="js/db.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
