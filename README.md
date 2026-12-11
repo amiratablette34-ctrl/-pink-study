@@ -22,3 +22,7 @@ Application web progressive (PWA) : installable sur téléphone, fonctionne hors
 1. Héberger l'app (ex : GitHub Pages — Settings → Pages → branche `main`).
 2. Ouvrir l'URL dans Chrome.
 3. Menu ⋮ → « Ajouter à l'écran d'accueil ».
+
+## Lien de l'app
+
+https://amiratablette34-ctrl.github.io/-pink-study/
